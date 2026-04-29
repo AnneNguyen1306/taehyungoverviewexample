@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm 60 Từ Vựng: Talkshow Interview</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f6f7; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px; 
+        }
+        .container { max-width: 95%; margin: 0 auto; } 
+        h1 { text-align: center; color: #2c3e50; font-size: 1.8em; margin-bottom: 20px; line-height: 1.4;}
+        
+        /* Bảng điểm ghim trên cùng */
+        .score-banner {
+            position: sticky;
+            top: 10px;
+            background: #2980b9; 
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- KHUNG CÂU HỎI --- */
+        .question-card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); 
+            border-top: 5px solid #3498db; 
+        }
+        .q-header { 
+            font-size: 1em; 
+            color: #7f8c8d; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
+        .q-word { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        /* Lưới đáp án */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { 
+            padding: 15px; font-size: 1.1em; border: 2px solid #aed6f1; 
+            border-radius: 8px; background: #fff; cursor: pointer; 
+            transition: 0.2s; text-align: center; font-weight: bold; color: #34495e;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #3498db; background: #ebf5fb; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            background: #fdfefe; 
+            border-left: 5px solid #e74c3c; 
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .correct-ans { 
+            color: #e74c3c; 
+            font-size: 1.3em; 
+            display: block; 
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .explanation .meaning { 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+            font-size: 1.15em; 
+        }
+        
+        /* --- KHU VỰC VÍ DỤ --- */
+        .example-box {
+            background: #f4f6f7; 
+            padding: 15px; 
+            border-radius: 6px; 
+            margin-bottom: 15px; 
+            border-left: 4px solid #34495e;
+        }
+        .example-box .ex-header strong {
+            font-size: 1.2em;
+            color: #2c3e50;
+        }
+
+        .example-box .kr-ex { 
+            font-weight: bold; 
+            font-size: 1.3em; 
+            color: #2980b9;
+            margin-left: 8px; 
+            display: block;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .example-box .vn-ex { 
+            font-size: 1.15em; 
+            color: #34495e; 
+            margin-top: 12px;
+            border-top: 1px dashed #bdc3c7;
+            padding-top: 10px;
+        }
+
+        /* --- PHÂN TÍCH --- */
+        .han-viet-box {
+            display: block; 
+            background: #e8f8f5; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-size: 1.15em; 
+            border: 1px solid #a3e4d7;
+        }
+        .han-viet-box span { 
+            font-weight: bold; 
+            color: #117a65; 
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài tập Trắc nghiệm: 60 Từ vựng B2-C1<br> (Trích xuất từ Script Talkshow)</h1>
+    <div class="score-banner" id="score-text">Điểm: 0 / 0 (Đã làm: 0/60)</div>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+const vocabList = [
+    { kr: "이목구비", vn: "Đường nét khuôn mặt (Mắt, tai, miệng, mũi)", detail: "Chỉ các ngũ quan, đường nét trên khuôn mặt con người.", ex_kr: "이렇게 눈 이목 구비를...[cite: 9]", ex_vn: "Đường nét khuôn mặt như đôi mắt thế này...", han: "<span>이목구비</span> (Nhĩ mục khẩu tị: Tai, mắt, miệng, mũi)." },
+    { kr: "흠뻑", vn: "Đẫm, chìm đắm (hoàn toàn)", detail: "Trạng thái bị ướt sũng hoặc đắm chìm hoàn toàn vào một thứ gì đó.", ex_kr: "이 친구의 매력이 흠뻑 빠져서...[cite: 9]", ex_vn: "Vì đã hoàn toàn chìm đắm vào sức hút của người bạn này...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "얽히다", vn: "Đan xen, dính dáng, liên quan", detail: "Các sợi dây đan vào nhau hoặc các sự kiện, câu chuyện có liên quan mật thiết.", ex_kr: "오늘 그 위에 얽힌 이야기...[cite: 9]", ex_vn: "Hôm nay, những câu chuyện liên quan đến V...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "극대화시키다", vn: "Cực đại hóa, phát huy tối đa", detail: "Đẩy một đặc điểm, cảm giác hoặc hiệu quả lên mức cao nhất.", ex_kr: "그 맛을 극대화시킬 수 있는 음식을 좀 저도 준비해 봤습니다.[cite: 9]", ex_vn: "Tôi cũng đã chuẩn bị một chút đồ ăn có thể phát huy tối đa hương vị đó.", han: "<span>극대화</span> (Cực đại hóa) + <span>시키다</span>." },
+    { kr: "취향 저격", vn: "Đánh trúng sở thích, đúng gu", detail: "Hoàn toàn phù hợp với sở thích hoặc gu của ai đó.", ex_kr: "이거 완전 취향 저격인데.[cite: 9]", ex_vn: "Cái này hoàn toàn đánh trúng sở thích của anh đấy.", han: "<span>취향</span> (Thú hướng: Sở thích) + <span>저격</span> (Thư kích: Bắn tỉa)." },
+    { kr: "발향", vn: "Sự tỏa hương", detail: "Quá trình mùi hương từ nến, nước hoa hoặc sáp lan tỏa ra không khí.", ex_kr: "이게 발량이(발향이) 진짜 좋거든요.[cite: 9]", ex_vn: "Cái này độ tỏa hương thực sự rất tốt.", han: "<span>발향</span> (Phát hương)." },
+    { kr: "알맹이", vn: "Ruột, lõi, phần bên trong", detail: "Phần cốt lõi bên trong lớp vỏ (trong ngữ cảnh này là đĩa CD thật bên trong hộp).", ex_kr: "나중에 제가 이거 알맹이 들고 오겠습니다.[cite: 9]", ex_vn: "Lát nữa em sẽ mang cái đĩa (phần lõi) đến ạ.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "관자", vn: "Cồi sò điệp", detail: "Phần thịt cồi của con sò điệp, thường dùng làm nguyên liệu nấu ăn cao cấp.", ex_kr: "관자랑 전복이랑 브로콜리 사왔어.[cite: 9]", ex_vn: "Em đã mua cồi sò điệp, bào ngư và súp lơ xanh đến.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "빡빡하다", vn: "Dày đặc, kín mít, chật vật", detail: "Lịch trình không có thời gian trống hoặc tình cảnh khó khăn.", ex_kr: "스케줄이 되게 빡빡해서...[cite: 9]", ex_vn: "Vì lịch trình rất dày đặc nên...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "보답하다", vn: "Báo đáp, đền đáp", detail: "Trả lại ân tình, sự ủng hộ hoặc kỳ vọng của người khác.", ex_kr: "기대에 뭔가 보답을 해 드려야 되기도 하고.[cite: 9]", ex_vn: "Cũng phải báo đáp lại sự kỳ vọng đó nữa.", han: "<span>보답</span> (Báo đáp) + <span>하다</span>." },
+    { kr: "지겹다", vn: "Chán ngán, nhàm chán", detail: "Cảm thấy chán chường vì một việc lặp đi lặp lại quá nhiều.", ex_kr: "연습이 좀 지겨운 건 아니고...[cite: 9]", ex_vn: "Không phải là việc luyện tập có chút nhàm chán đâu...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "변형되다", vn: "Bị biến đổi, biến dạng", detail: "Hình dáng, cấu trúc hoặc giai điệu bị thay đổi so với bản gốc.", ex_kr: "알리랑 약간 변형돼서 나오는 노래 있을 것 같은데.[cite: 9]", ex_vn: "Có vẻ sẽ có bài hát ra mắt mang âm hưởng biến tấu một chút từ Arirang.", han: "<span>변형</span> (Biến hình) + <span>되다</span>." },
+    { kr: "한꺼번에", vn: "Cùng một lúc", detail: "Làm nhiều việc hoặc ăn nhiều thứ trong cùng một thời điểm.", ex_kr: "한꺼번에 한 2분 동안만 다 먹고 먹을래?[cite: 9]", ex_vn: "Em có muốn ăn hết tất cả cùng một lúc trong khoảng 2 phút không?", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "만만하게 보다", vn: "Coi thường, xem nhẹ", detail: "Đánh giá thấp ai đó, thấy họ dễ dãi hoặc dễ bắt nạt.", ex_kr: "강아지들이 좀 많이 따라 만만하게 보는 거 같아요.[cite: 9]", ex_vn: "Mấy chú cún cứ đi theo nhiều, có vẻ như chúng xem nhẹ em.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "납득하다", vn: "Chấp nhận, hiểu ra", detail: "Bị thuyết phục và chấp nhận một lý lẽ hoặc hoàn cảnh nào đó.", ex_kr: "그래서 제가 납득했죠. 해 버렸죠.[cite: 9]", ex_vn: "Vì vậy nên em đã chấp nhận điều đó.", han: "<span>납득</span> (Nạp đắc: Tiếp thu và hiểu ra) + <span>하다</span>." },
+    { kr: "조부모님", vn: "Ông bà", detail: "Từ trang trọng để gọi chung ông và bà.", ex_kr: "저는 이제 조부모님 밑에서 자랐는데...[cite: 9]", ex_vn: "Em thì lớn lên dưới sự nuôi dưỡng của ông bà...", han: "<span>조부모</span> (Tổ phụ mẫu) + <span>님</span>." },
+    { kr: "상경하다", vn: "Lên thủ đô (Seoul)", detail: "Rời quê lên thủ đô để sinh sống, học tập hoặc làm việc.", ex_kr: "고등학교를 이제 상경에서 서울로...[cite: 9]", ex_vn: "Lên cấp 3 thì em bắt đầu lên Seoul...", han: "<span>상경</span> (Thượng kinh) + <span>하다</span>." },
+    { kr: "훈장", vn: "Huân chương", detail: "Phần thưởng cao quý từ nhà nước.", ex_kr: "너 훈장 받았잖아. 그지?[cite: 9]", ex_vn: "Em đã nhận được huân chương mà. Đúng không?", han: "<span>훈장</span> (Huân chương)." },
+    { kr: "현수막", vn: "Băng rôn, cờ phướn", detail: "Tấm vải in chữ dùng để treo thông báo hoặc chúc mừng.", ex_kr: "요즘에는 거창에 현수막에 제가 걸린다고...[cite: 9]", ex_vn: "Nghe nói dạo này băng rôn treo ở Geochang có hình của em...", han: "<span>현수막</span> (Huyền thù mạc)." },
+    { kr: "명절", vn: "Dịp lễ tết", detail: "Những ngày lễ truyền thống lớn trong năm.", ex_kr: "설날이나 명절에 이제 기다리 춤추고...[cite: 9]", ex_vn: "Vào ngày Seollal hay dịp lễ tết, em cứ nhảy điệu chân chó đợi chờ...", han: "<span>명절</span> (Danh tiết)." },
+    { kr: "용돈", vn: "Tiền tiêu vặt", detail: "Khoản tiền nhỏ được người lớn cho.", ex_kr: "용돈 받는 거에 약간 베테랑처럼...[cite: 9]", ex_vn: "Giống như một dân lão làng trong việc nhận tiền tiêu vặt vậy...", han: "<span>용돈</span> (Dụng tiền)." },
+    { kr: "베테랑", vn: "Lão làng, người dày dặn kinh nghiệm", detail: "Người có nhiều kỹ năng và kinh nghiệm trong một lĩnh vực.", ex_kr: "표정은 되게 베테랑이네.[cite: 9]", ex_vn: "Biểu cảm đúng là rất sành sỏi (lão làng) nhỉ.", han: "💬 <span>Từ ngoại lai (Veteran).</span>" },
+    { kr: "창피하다", vn: "Xấu hổ", detail: "Cảm thấy mất mặt, ngại ngùng.", ex_kr: "아, 창피하고 그런 건 없었어요.[cite: 9]", ex_vn: "À, em không có cảm giác xấu hổ hay gì đâu.", han: "<span>창피</span> (Xướng bi) + <span>하다</span>." },
+    { kr: "실천으로 옮기다", vn: "Đưa vào thực tiễn, thực hiện", detail: "Biến suy nghĩ hoặc kế hoạch thành hành động thực tế.", ex_kr: "꿈을 한번 실천으로 옮기고 싶다.[cite: 9]", ex_vn: "Em muốn thử đưa giấc mơ vào thực tiễn một lần.", han: "<span>실천</span> (Thực tiễn) + <span>으로 옮기다</span>." },
+    { kr: "가능성", vn: "Khả năng, tiềm năng", detail: "Cơ hội hoặc tiềm năng phát triển của một sự việc.", ex_kr: "거기는 들어가야지 이제 좀 가능성이 보인다고 하더라.[cite: 9]", ex_vn: "Người ta bảo phải vào được đó thì mới nhìn thấy chút khả năng.", han: "<span>가능성</span> (Khả năng tính)." },
+    { kr: "전략적", vn: "Mang tính chiến lược", detail: "Có tính toán và phương pháp rõ ràng để đạt mục tiêu.", ex_kr: "입시는 그렇게 전략적이어야 해.[cite: 9]", ex_vn: "Thi tuyển sinh là phải mang tính chiến lược như thế.", han: "<span>전략</span> (Chiến lược) + <span>적</span> (Đích)." },
+    { kr: "서포트", vn: "Hỗ trợ (Support)", detail: "Sự ủng hộ, giúp đỡ về tinh thần hoặc vật chất.", ex_kr: "아버지가 그러면 어떻게 보면 좀 서포트를 해 주신 거네.[cite: 9]", ex_vn: "Vậy thì xét ở một khía cạnh nào đó, bố em đã hỗ trợ em rồi.", han: "💬 <span>Từ ngoại lai (Support).</span>" },
+    { kr: "탤런트", vn: "Diễn viên truyền hình, tài năng", detail: "Người xuất hiện trên truyền hình với tư cách là diễn viên.", ex_kr: "그때 탤런트요?[cite: 9]", ex_vn: "Lúc đó chú ấy muốn làm diễn viên truyền hình ạ?", han: "💬 <span>Từ ngoại lai (Talent).</span>" },
+    { kr: "막강하다", vn: "Hùng mạnh, đáng gờm", detail: "Có sức mạnh hoặc năng lực áp đảo.", ex_kr: "저보다 더 막강한 친구가 있었나 봐요.[cite: 9]", ex_vn: "Có vẻ như đã có một người bạn đáng gờm hơn em.", han: "<span>막강</span> (Mạc cường) + <span>하다</span>." },
+    { kr: "형편없다", vn: "Tồi tệ, không ra gì", detail: "Chất lượng hoặc thực lực rất kém.", ex_kr: "그때 제 실력은 형편이 없었었거든요.[cite: 9]", ex_vn: "Lúc đó thực lực của em rất tồi tệ.", han: "🌱 <span>Từ thuần Hàn (형편 + 없다).</span>" },
+    { kr: "비공개", vn: "Không công khai, kín", detail: "Được giữ kín, không cho mọi người biết rộng rãi.", ex_kr: "거기에서 비공개 오디션이 있었습니다.[cite: 9]", ex_vn: "Ở đó đã có một buổi thử giọng không công khai.", han: "<span>비</span> (Phi) + <span>공개</span> (Công khai)." },
+    { kr: "구경하다", vn: "Ngắm nghía, đi xem", detail: "Đi xem cho biết hoặc giải trí.", ex_kr: "저는 그냥 구경만 하러 왔습니다.[cite: 9]", ex_vn: "Em chỉ đến để xem thử thôi ạ.", han: "<span>구경</span> (Cầu cảnh) + <span>하다</span>." },
+    { kr: "검토하다", vn: "Xem xét, rà soát", detail: "Nghiên cứu, đánh giá lại một vấn đề.", ex_kr: "회사에서 검토를 좀 심각하게 한 다음에...[cite: 9]", ex_vn: "Sau khi công ty xem xét một cách khá nghiêm túc...", han: "<span>검토</span> (Kiểm thảo) + <span>하다</span>." },
+    { kr: "심각하게", vn: "Một cách nghiêm túc, nghiêm trọng", detail: "Tình trạng nặng nề hoặc thái độ rất đứng đắn.", ex_kr: "회사에서 검토를 좀 심각하게 한 다음에...[cite: 9]", ex_vn: "Sau khi công ty xem xét một cách khá nghiêm túc...", han: "<span>심각</span> (Thâm khắc) + <span>하게</span>." },
+    { kr: "긍정적", vn: "Tích cực", detail: "Chiều hướng tốt đẹp, thái độ chấp thuận.", ex_kr: "썩 그렇게 긍정적이진 않으셨어요.[cite: 9]", ex_vn: "Họ cũng không hẳn là có phản ứng quá tích cực.", han: "<span>긍정</span> (Khẳng định) + <span>적</span> (Đích)." },
+    { kr: "신기하다", vn: "Kỳ lạ, thú vị", detail: "Cảm thấy lạ lẫm, kinh ngạc vì mới mẻ.", ex_kr: "그냥 제가 좀 신기했나 봐요.[cite: 9]", ex_vn: "Có lẽ họ thấy em khá thú vị.", han: "<span>신기</span> (Thần kỳ) + <span>하다</span>." },
+    { kr: "경지", vn: "Cảnh giới, trình độ cao", detail: "Cấp độ chuyên môn hoặc nhận thức rất cao.", ex_kr: "최고의 경지가 올라와 있지 않아도...[cite: 9]", ex_vn: "Dù chưa đạt đến cảnh giới cao nhất...", han: "<span>경지</span> (Cảnh địa)." },
+    { kr: "기획사", vn: "Công ty quản lý, công ty giải trí", detail: "Doanh nghiệp đứng ra quản lý nghệ sĩ và sản xuất nội dung.", ex_kr: "안테나는 그래도 제가 듣기로는 엄청 대형 기획사 아닌가?[cite: 9]", ex_vn: "Theo em nghe nói thì Antenna chẳng phải là một công ty giải trí rất lớn sao?", han: "<span>기획</span> (Kỳ hoạch) + <span>사</span> (Công ty)." },
+    { kr: "매출", vn: "Doanh thu", detail: "Số tiền thu được từ hoạt động kinh doanh.", ex_kr: "매출이 대형이 아니야.[cite: 9]", ex_vn: "Doanh thu không thuộc quy mô lớn đâu.", han: "<span>매출</span> (Mại xuất)." },
+    { kr: "대형", vn: "Quy mô lớn", detail: "Kích cỡ lớn, quy mô tổ chức lớn.", ex_kr: "매출이 대형이 아니야.[cite: 9]", ex_vn: "Doanh thu không thuộc quy mô lớn đâu.", han: "<span>대형</span> (Đại hình)." },
+    { kr: "규정", vn: "Quy định", detail: "Các quy tắc, lề lối phải tuân theo.", ex_kr: "저희 학교 두 발 규정이...[cite: 9]", ex_vn: "Quy định về đầu tóc của trường em...", han: "<span>규정</span> (Quy định)." },
+    { kr: "텃세", vn: "Sự chèn ép (ma cũ bắt nạt ma mới)", detail: "Thái độ tỏ vẻ bề trên của người ở trước đối với người mới đến.", ex_kr: "로컬리즘 어 터세가 있었구나.[cite: 9]", ex_vn: "Thì ra đã có tính địa phương và sự chèn ép nhỉ.", han: "🌱 <span>Từ thuần Hàn (터 + 세).</span>" },
+    { kr: "소외감", vn: "Cảm giác lạc lõng, bị xa lánh", detail: "Cảm thấy không thuộc về nơi đó, bị bỏ rơi.", ex_kr: "약간 나 혼자 느끼는 소외감 같은 거 있잖아.[cite: 9]", ex_vn: "Có chút gì đó giống như cảm giác lạc lõng mà chỉ mình mình cảm nhận được ấy.", han: "<span>소외</span> (Sơ ngoại) + <span>감</span> (Cảm)." },
+    { kr: "화제성", vn: "Sức hút dư luận, tính chủ đề", detail: "Khả năng thu hút sự bàn tán, chú ý của mọi người.", ex_kr: "관심도가 있거나 아니면은 좀 되게 화재성이(화제성이)...[cite: 9]", ex_vn: "Độ quan tâm lớn hoặc sức hút dư luận phải thật cao...", han: "<span>화제</span> (Thoại đề) + <span>성</span> (Tính)." },
+    { kr: "방출하다", vn: "Tỏa ra, phát ra", detail: "Giải phóng năng lượng hoặc tỏa sức hút ra bên ngoài.", ex_kr: "저의 매력을 어디에다가 방출은 하고 싶은데...[cite: 9]", ex_vn: "Em muốn tỏa sức hút của mình ra đâu đó...", han: "<span>방출</span> (Phóng xuất) + <span>하다</span>." },
+    { kr: "모범적", vn: "Mang tính gương mẫu", detail: "Làm chuẩn mực cho người khác noi theo.", ex_kr: "저희 선배분들의 약간 그런 모범적인 것들 있잖아요.[cite: 9]", ex_vn: "Có những điều mang tính gương mẫu như thế từ các tiền bối của chúng em mà.", han: "<span>모범</span> (Mô phạm) + <span>적</span> (Đích)." },
+    { kr: "페르소나", vn: "Vỏ bọc, nhân cách thể hiện (Persona)", detail: "Hình ảnh hoặc mặt nạ xã hội mà một người tự tạo ra.", ex_kr: "그냥 하나의 페르소나 만드는 거를 좋아하나 봐요.[cite: 9]", ex_vn: "Có vẻ như em chỉ thích tạo ra một vỏ bọc (nhân cách) mà thôi.", han: "💬 <span>Từ ngoại lai (Persona).</span>" },
+    { kr: "몰입하다", vn: "Đắm chìm, tập trung cao độ", detail: "Dồn hết sự tập trung vào một vai diễn hoặc một việc.", ex_kr: "몰입해서 한다는 거를 워낙 약간 익숙해져 있기도 하고...[cite: 9]", ex_vn: "Việc đắm chìm để thực hiện vốn dĩ em cũng đã khá quen rồi...", han: "<span>몰입</span> (Một nhập) + <span>하다</span>." },
+    { kr: "매듭", vn: "Nút thắt", detail: "Mối buộc của sợi dây, hoặc ranh giới kết thúc.", ex_kr: "이렇게 하면은 매듭이 된다라는 거를...[cite: 9]", ex_vn: "Việc nếu làm thế này sẽ tạo thành một nút thắt...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "엄격하다", vn: "Nghiêm khắc", detail: "Sự đòi hỏi khắt khe, không dễ dãi.", ex_kr: "누가 연습할 때 제일 엄격하니?[cite: 9]", ex_vn: "Ai là người nghiêm khắc nhất khi luyện tập?", han: "<span>엄격</span> (Nghiêm cách) + <span>하다</span>." },
+    { kr: "회복점", vn: "Điểm hồi phục", detail: "Ngưỡng hoặc thời điểm để phục hồi lại thể lực.", ex_kr: "체력의 회복점이 생각보다 더디고...[cite: 9]", ex_vn: "Điểm hồi phục thể lực chậm chạp hơn suy nghĩ...", han: "<span>회복</span> (Hồi phục) + <span>점</span> (Điểm)." },
+    { kr: "더디다", vn: "Chậm chạp, trễ nải", detail: "Tiến độ hoặc tốc độ diễn ra rất chậm.", ex_kr: "체력의 회복점이 생각보다 더디고...[cite: 9]", ex_vn: "Điểm hồi phục thể lực chậm chạp hơn suy nghĩ...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "의지하다", vn: "Dựa dẫm, ỷ lại", detail: "Trông cậy vào người khác.", ex_kr: "서로를 믿고 서로를 의지하는이 태도가...[cite: 9]", ex_vn: "Thái độ tin tưởng lẫn nhau và dựa dẫm vào nhau này...", han: "<span>의지</span> (Ỷ lại/Ý chí) + <span>하다</span>." },
+    { kr: "진압", vn: "Trấn áp", detail: "Khống chế, dập tắt bằng vũ lực.", ex_kr: "내부 진압을 많이 하는데...[cite: 9]", ex_vn: "Thực hiện trấn áp nội bộ rất nhiều...", han: "<span>진압</span> (Trấn áp)." },
+    { kr: "근접전", vn: "Chiến đấu cận chiến", detail: "Đánh xáp lá cà, đánh ở cự ly gần.", ex_kr: "근접전[cite: 9]", ex_vn: "Cận chiến.", han: "<span>근접</span> (Cận tiếp) + <span>전</span> (Chiến)." },
+    { kr: "가산점", vn: "Điểm cộng", detail: "Điểm được cộng thêm vào thành tích.", ex_kr: "가산점이 주는게 있어 가지고.[cite: 9]", ex_vn: "Vì có việc được cho điểm cộng nữa.", han: "<span>가산</span> (Gia toán) + <span>점</span> (Điểm)." },
+    { kr: "고소공포증", vn: "Chứng sợ độ cao", detail: "Tâm lý hoảng sợ khi ở trên cao.", ex_kr: "너 근데 고소공포증 있다 그러잖아요.[cite: 9]", ex_vn: "Nhưng mà người ta bảo em mắc chứng sợ độ cao mà.", han: "<span>고소</span> (Cao sở) + <span>공포</span> (Khủng bố) + <span>증</span> (Chứng)." },
+    { kr: "대중적", vn: "Tính đại chúng", detail: "Phù hợp với sở thích của số đông.", ex_kr: "저는 대중적이라고 생각하지 못하겠어요.[cite: 9]", ex_vn: "Em không nghĩ là nó mang tính đại chúng đâu.", han: "<span>대중</span> (Đại chúng) + <span>적</span> (Đích)." },
+    { kr: "환기", vn: "Sự thông gió, đổi khí", detail: "Làm cho không khí lưu thông.", ex_kr: "커튼도 열고 환기도 좀 시켜 주고...[cite: 9]", ex_vn: "Phải mở rèm và cho thông gió một chút nữa...", han: "<span>환기</span> (Hoán khí)." },
+    { kr: "분리 불안", vn: "Chứng lo âu chia ly", detail: "Cảm giác bất an khi phải ở một mình hoặc rời xa ai đó.", ex_kr: "제가 원래 20대 때 분리 불안이 좀 있었는데...[cite: 9]", ex_vn: "Vốn dĩ hồi độ tuổi 20 em có hơi mắc chứng lo âu chia ly một chút...", han: "<span>분리</span> (Phân ly) + <span>불안</span> (Bất an)." }
+];
+
+// Trộn mảng 60 từ
+vocabList.sort(() => 0.5 - Math.random());
+
+// Tạo cấu trúc câu hỏi
+const quizData = vocabList.map((item, index) => {
+    let pool = vocabList.filter((_, i) => i !== index);
+    pool.sort(() => 0.5 - Math.random());
+    let distractors = [pool[0].vn, pool[1].vn, pool[2].vn];
+    
+    let options = [...distractors, item.vn];
+    options.sort(() => 0.5 - Math.random());
+    
+    return {
+        kr: item.kr,
+        options: options,
+        correctIndex: options.indexOf(item.vn),
+        answerText: item.vn,
+        detail: item.detail,
+        ex_kr: item.ex_kr,
+        ex_vn: item.ex_vn,
+        han: item.han
+    };
+});
+
+let score = 0;
+let answeredCount = 0;
+const container = document.getElementById('quiz-container');
+
+function renderQuiz() {
+    let html = '';
+    quizData.forEach((q, qIndex) => {
+        html += `
+        <div class="question-card" id="q-card-${qIndex}">
+            <div class="q-header">Câu ${qIndex + 1} / 60</div>
+            <div class="q-word">${q.kr}</div>
+            <div class="options" id="opts-${qIndex}">
+                ${q.options.map((opt, oIndex) => `
+                    <button class="opt-btn" onclick="checkAns(${qIndex}, ${oIndex}, this)">${opt}</button>
+                `).join('')}
+            </div>
+            
+            <div class="explanation" id="exp-${qIndex}" style="display:none;">
+                <strong class="correct-ans">✅ Đáp án đúng: ${q.answerText}</strong>
+                <div class="meaning"><em>Giải nghĩa:</em> ${q.detail}</div>
+                
+                <div class="example-box">
+                    <div class="ex-header">
+                        📖 <strong>Ví dụ (từ Script):</strong> 
+                        <span class="kr-ex">${q.ex_kr}</span>
+                    </div>
+                    <div class="vn-ex">➔ ${q.ex_vn}</div>
+                </div>
+
+                <div class="han-viet-box">🔍 <strong>Phân tích:</strong> ${q.han}</div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function checkAns(qIndex, selectedIndex, btnElement) {
+    const q = quizData[qIndex];
+    const optionsDiv = document.getElementById(`opts-${qIndex}`);
+    const buttons = optionsDiv.querySelectorAll('.opt-btn');
+    
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+    
+    answeredCount++;
+    if (selectedIndex === q.correctIndex) {
+        score++;
+    }
+    
+    document.getElementById('score-text').innerText = `Điểm: ${score} / ${answeredCount} (Đã làm: ${answeredCount}/60)`;
+    document.getElementById(`exp-${qIndex}`).style.display = 'block';
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
